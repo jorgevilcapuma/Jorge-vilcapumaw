@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Tuta Wayta – Contacto{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/contacto.css') }}?v=20260422">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chatbox.css') }}?v=20260421">
+{% endblock %}
+
+{% block content %}
+<section class="hero-carousel" aria-label="Carrusel de contacto">
+  <div class="carousel-container">
+    <div class="carousel-slide active">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_UWQBBq7ziSQBmLoV--giJC0UzynbTSKDwfEoRItSeRRNr0uCHG46pZ2Qyd6xRu-V9KpUrP0QKk_q-upvLg3HMe_hwJ_ITC7Rdv2_0EfAZWIHe-rqX-IaThso5LUwJBu4BdzKWsqeR5m1YZ6qKs1293ZNvPJDMSfhtgEuPYBMEKFs0ykJVxxuZ1mI1H13YRgcVb2w0F5CZShJ98r4m4-KNrjRPUa049xF6JoDqVzIGRPAq_9Bi3GynYSU_6TAd--N3PzBjnDLqS4" alt="Atardecer en plantación">
+    </div>
+    <div class="carousel-slide">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv22V7cgc9qWqc-2N2QO_Y3YJA3PNKoiWrGcXfgY8QLTsqBGwo8LwAHQk-fCqH1TODs4v5cJ_nsUmEGF6gSlSO-sp7qVHIcBqYnSIF4_l91VwZS1MmYuZA4G0XUI1ZSvRvZJl85E1zra0wtPaT6rm6r6zI971q9Pz3O-yhHnGNmVnQ0Q2wiuKx1VFd3ci0Xk2H1T9-fEI5mtCY0FE2HJxB15JQ30GaTM-WeMVPzMoI4sG_MlhiuHvhvkWGrLEnPxhhQESjEVw-Mog" alt="Cosecha de pitahaya">
+    </div>
+    <div class="carousel-slide">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbLn-m4Iw4tLNiSYVhh3mEoaYKNOOkuisxQLuTzCrfAu3x8DpYP7kz40KG0eMUOMyVvxeIFIc6YISWieVDqkObZ3RvPcrPvkbDfmQ4tYJGfdfk_74jmwEkxEw3OmQNzEmXrYfq7y_FKtWNg81inL8LicchlV0lZAZUvV_8Z1RrPcbNHCnLvZCO79mhb3Uw982IlNn7JcawUBYLgB29N8wGHd3luas5ETbZXRfDIIG119gahg5PU_zXgPvGBsAXs3H6G-3UBRedCfM" alt="Detalle de la fruta">
+    </div>
+
+    <div class="carousel-overlay">
+      <div class="hero-content fade-up active">
+        <h1 class="headline text-5xl md:text-7xl font-bold mb-4">Contáctanos</h1>
+        <p class="text-lg opacity-90 max-w-xl mx-auto">
+          Estamos aquí para ayudarte. Completa el formulario o utiliza nuestros canales de contacto directo.
+        </p>
+      </div>
+    </div>
+    
+    <div class="carousel-progress"><div class="progress-bar"></div></div>
+    <button class="carousel-btn-nav prev" aria-label="Imagen anterior">‹</button>
+    <button class="carousel-btn-nav next" aria-label="Siguiente imagen">›</button>
+  </div>
+</section>
+
+<main class="max-w-7xl mx-auto px-6 py-20">
+  <div class="grid lg:grid-cols-2 gap-12 items-start">
+    
+    <div class="bg-white p-8 md:p-12 rounded-[2rem] shadow-2xl border border-gray-100 fade-up active">
+      <div class="mb-10">
+        <h2 class="text-3xl font-bold text-gray-800 headline mb-2">ENVÍANOS UN MENSAJE</h2>
+        <div class="w-20 h-1.5 bg-[#b90060] rounded-full"></div>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="mb-6 p-4 rounded-2xl text-sm font-medium flex items-center gap-3
+              {% if category == 'success' %} bg-green-100 text-green-700 {% else %} bg-red-100 text-red-700 {% endif %}">
+              <span class="material-symbols-outlined">{% if category == 'success' %}check_circle{% else %}error{% endif %}</span>
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form id="contactForm" method="POST" class="space-y-5">
+        <div class="group">
+          <label class="text-xs font-bold text-gray-400 uppercase ml-2 mb-2 block">Nombre completo</label>
+          <input type="text" name="nombre" required placeholder="Ej. Juan Pérez" class="input-field">
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="group">
+            <label class="text-xs font-bold text-gray-400 uppercase ml-2 mb-2 block">Correo electrónico</label>
+            <input type="email" name="correo" required placeholder="juan@ejemplo.com" class="input-field">
+          </div>
+          <div class="group">
+            <label class="text-xs font-bold text-gray-400 uppercase ml-2 mb-2 block">Teléfono</label>
+            <input type="tel" name="telefono" required placeholder="+51 987 654 321" class="input-field">
+          </div>
+        </div>
+
+        <div class="group">
+          <label class="text-xs font-bold text-gray-400 uppercase ml-2 mb-2 block">Tu mensaje</label>
+          <textarea name="mensaje" rows="4" required placeholder="¿Cómo podemos ayudarte?" class="input-field"></textarea>
+        </div>
+
+        <button type="submit" class="w-full btn-primary flex items-center justify-center gap-3">
+          <span>Enviar Mensaje</span>
+          <span class="material-symbols-outlined text-sm">send</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="space-y-8">
+      <div class="bg-[#f0f9f0] p-10 rounded-[2rem] shadow-sm border border-[#d1f0d1] fade-up active delay-1">
+        <h2 class="text-2xl font-bold text-emerald-900 headline mb-8">INFORMACIÓN DE CONTACTO</h2>
+        
+        <ul class="space-y-6">
+          <li class="flex items-center gap-4 text-gray-700 group">
+            <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm text-[#b90060] group-hover:bg-[#b90060] group-hover:text-white transition-all">
+              <span class="material-symbols-outlined">location_on</span>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-emerald-800 uppercase">Ubicación</p>
+              <p class="font-medium">Valle de Cañete, Lima, Perú</p>
+            </div>
+          </li>
+          
+          <li class="flex items-center gap-4 text-gray-700 group">
+            <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm text-[#b90060] group-hover:bg-[#b90060] group-hover:text-white transition-all">
+              <span class="material-symbols-outlined">mail</span>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-emerald-800 uppercase">Correo</p>
+              <p class="font-medium">contacto@tutawayta.org</p>
+            </div>
+          </li>
+
+          <li class="flex items-center gap-4 text-gray-700 group">
+            <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm text-[#b90060] group-hover:bg-[#b90060] group-hover:text-white transition-all">
+              <span class="material-symbols-outlined">call</span>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-emerald-800 uppercase">Teléfono</p>
+              <p class="font-medium">+51 987 654 321</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="rounded-[2rem] overflow-hidden shadow-2xl h-[350px] border-4 border-white fade-up active delay-2">
+        <div id="map" class="w-full h-full"></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+{% include "chatbox.html" %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/contact.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/mapa.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/chatbox.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/carousel.js') }}?v=20260421" defer></script>
+{% endblock %}

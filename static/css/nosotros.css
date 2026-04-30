@@ -1,0 +1,274 @@
+/* ---------- VALORES ---------- */
+.valores {
+  text-align: center;
+  padding: 100px 20px;
+background: #eaeaea;}
+
+.section-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #111;
+}
+
+.section-subtitle {
+  max-width: 600px;
+  margin: 0 auto 50px;
+  color: #666;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* GRID */
+.valores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* TARJETA BASE */
+.valor-tag {
+  cursor: pointer;
+  padding: 30px 25px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #ffffff;
+  color: #222;
+  border: 1px solid #eee;
+
+  /* efecto suave */
+  transition: all 0.25s ease;
+}
+
+/* HOVER (SUAVE, PROFESIONAL) */
+.valor-tag:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+
+/* ACTIVO (FOCO PRINCIPAL) */
+.valor-tag.active {
+  background: linear-gradient(135deg, #e0006e, #c4005f);
+  color: #fff;
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(224, 0, 110, 0.25);
+}
+
+/* ICONO */
+.valor-tag .vi {
+  font-size: 30px;
+  margin-bottom: 10px;
+  transition: transform 0.25s ease;
+}
+
+.valor-tag:hover .vi {
+  transform: scale(1.15);
+}
+
+.valor-tag.active .vi {
+  transform: scale(1.2);
+}
+
+/* TITULO */
+.valor-tag .valor-title {
+  font-weight: 700;
+  font-size: 16px;
+  margin-top: 10px;
+  letter-spacing: 0.3px;
+}
+
+/* DESCRIPCIÓN */
+.valor-tag .desc {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin-top: 0;
+  transition: all 0.3s ease;
+}
+
+/* TEXTO NORMAL */
+.valor-tag .desc p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #555;
+}
+
+/* CUANDO ESTÁ ACTIVO */
+.valor-tag.active .desc {
+  max-height: 140px;
+  opacity: 1;
+  margin-top: 15px;
+}
+
+/* TODO EN BLANCO EN ACTIVO */
+.valor-tag.active,
+.valor-tag.active .valor-title,
+.valor-tag.active .desc,
+.valor-tag.active .desc p,
+.valor-tag.active .vi {
+  color: #fff;
+}
+
+/* =======================================================
+   SECCIÓN EQUIPO - COMPACTO & PROFESIONAL
+   ======================================================= */
+
+/* =======================================================
+   SECCIÓN EQUIPO - COMPACTO & PROFESIONAL
+   ======================================================= */
+
+:root {
+  --primary: #e0006e;
+  --text-dark: #111;
+  --text-gray: #666;
+  --card-bg: #fff;
+  /* Transición suave para todos los efectos */
+  --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.equipo {
+  padding: 40px 20px; /* Espaciado externo reducido */
+  max-width: 900px;   /* Contenedor más estrecho para tarjetas pequeñas */
+  margin: 0 auto;
+}
+
+/* Título de sección más discreto */
+.equipo .section-title {
+  text-align: center;
+  font-size: 1.6rem;
+  margin-bottom: 30px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+/* Grid optimizado para tamaño pequeño */
+.equipo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Tarjetas más angostas */
+  gap: 16px; /* Menos espacio entre cuadros */
+}
+
+/* Tarjeta: Cuerpo compacto */
+.miembro {
+  background: var(--card-bg);
+  padding: 24px 16px; /* Padding interno reducido */
+  border-radius: 12px;
+  border: 1px solid #eee;
+  text-align: center;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Efecto hover elegante */
+.miembro:hover {
+  border-color: var(--primary);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* Contenedor de Foto: Tamaño reducido de 110px a 90px */
+.miembro-photo-wrap {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 15px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+/* Fondo decorativo de la foto */
+.miembro-bg {
+  position: absolute;
+  inset: 0;
+  background: #f8f8f8;
+  transition: var(--transition);
+}
+
+.miembro-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+  transition: var(--transition);
+}
+
+/* Animación de la persona al pasar el mouse */
+.miembro-avatar {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  z-index: 2;
+  transition: var(--transition);
+}
+
+.miembro:hover .miembro-avatar {
+  transform: translateX(-50%) scale(1.1);
+}
+
+.miembro:hover .miembro-bg img {
+  opacity: 1;
+  transform: rotate(-3deg) scale(1.1);
+}
+
+/* Tipografía pequeña y refinada */
+.miembro h4 {
+  font-size: 1rem; /* Nombre más pequeño */
+  margin: 0 0 2px;
+  color: var(--text-dark);
+}
+
+.miembro .role {
+  font-size: 0.65rem; /* Cargo muy sutil */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.miembro p {
+  font-size: 0.78rem; /* Descripción compacta */
+  color: var(--text-gray);
+  line-height: 1.4;
+  margin-bottom: 15px;
+  flex-grow: 1;
+}
+
+/* Botón sólido y pequeño (dentro del cuadro) */
+.view-more {
+  background: var(--primary);
+  color: #fff !important;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: opacity 0.2s ease;
+}
+
+.view-more:hover {
+  opacity: 0.9;
+}
+
+/* Ajuste para la tarjeta de GRUPO */
+.group-bg { background: #1a1a1a !important; opacity: 1 !important; }
+.overlay-count .num {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}

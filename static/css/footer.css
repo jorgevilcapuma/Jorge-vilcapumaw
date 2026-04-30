@@ -1,0 +1,20 @@
+/* FOOTER - Estilos generales */
+footer {
+  background: #f0f0f0;
+  color: #444;
+  padding: 50px 60px 30px;
+  box-shadow: 0 0 32px 0 rgba(0,0,0,0.08);
+}
+.footer-brand h3,
+.footer-col h4 {
+  color: #b90060;
+}
+.footer-brand p,
+.footer-col ul li a,
+.footer-bottom {
+  color: #222;
+}
+.footer-col ul li a:hover {
+  color: #b90060;
+  text-decoration: underline;
+}

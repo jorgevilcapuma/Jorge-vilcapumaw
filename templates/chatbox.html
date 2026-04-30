@@ -1,0 +1,35 @@
+<!-- ══════════════════════════════════════
+     CHATBOT WIDGET - pegar antes del </body>
+══════════════════════════════════════ -->
+
+<!-- Botón flotante -->
+<button id="chat-toggle" title="Hablar con asistente">
+  <svg class="icon-chat" viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2zm-2 10H6V10h12v2zm0-4H6V6h12v2z"/></svg>
+  <svg class="icon-close" viewBox="0 0 24 24"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4l5.6 5.6L5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6z"/></svg>
+</button>
+
+<!-- Ventana del chat -->
+<div id="chat-window">
+  <div class="chat-header">
+    <div class="chat-avatar">🌺</div>
+    <div class="chat-info">
+      <h3>Asistente Tuta Wayta</h3>
+      <p><span class="online-dot"></span> En línea</p>
+    </div>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="quick-replies" id="quick-replies">
+    <button class="quick-btn" onclick="sendQuick('Quiero hacer un pedido')">Hacer pedido</button>
+    <button class="quick-btn" onclick="sendQuick('¿A qué hora abren?')">Horario</button>
+    <button class="quick-btn" onclick="sendQuick('¿Dónde están ubicados?')">Ubicación</button>
+    <button class="quick-btn" onclick="sendQuick('¿Cómo los contacto?')">Contacto</button>
+    <button class="quick-btn" onclick="sendQuick('¿Qué productos tienen?')">Productos</button>
+    <button class="quick-btn" onclick="sendQuick('¿Hacen envíos?')">Envíos</button>
+  </div>
+  <div class="chat-input-area">
+    <textarea id="chat-input" rows="1" placeholder="Escribe tu pregunta…"></textarea>
+    <button id="send-btn" title="Enviar">
+      <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+    </button>
+  </div>
+</div>

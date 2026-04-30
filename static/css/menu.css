@@ -1,0 +1,305 @@
+/* ==================== MENÚ DESPLEGABLE ==================== */
+
+/* Botón Menú Móvil */
+.menu-btn {
+  background: #c2175c;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.menu-btn:hover {
+  background: #000455;
+  transform: scale(1.05);
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+
+  width: 90%;
+  max-width: 260px;
+
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-15px);
+  transition: all 0.3s ease;
+  z-index: 1200;
+}
+
+/* ACTIVO */
+.dropdown-menu.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* LINKS */
+.dropdown-menu a {
+  display: block;
+  padding: 14px 18px;
+  color: #333;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.dropdown-menu a:hover {
+  background: #f8f8f8;
+  color: #e0006e;
+  padding-left: 24px;
+}
+
+.dropdown-menu a:last-child {
+  border-top: 1px solid #eee;
+  color: #e0006e;
+  font-weight: 600;
+}
+
+/* ICONO PERFIL */
+#themeToggleMobile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#themeToggleMobile img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+/* TABLET */
+@media (max-width: 992px) {
+  .nav-links,
+  .desktop-btn {
+    display: none !important;
+  }
+
+  .menu-btn {
+    display: flex !important;
+  }
+
+  .dropdown-menu {
+    display: block;
+    right: 5%;
+    width: 90%;
+  }
+}
+
+/* MÓVIL */
+@media (max-width: 600px) {
+  .menu-btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+
+  .dropdown-menu {
+    top: 70px;
+    border-radius: 14px;
+  }
+
+  .dropdown-menu a {
+    padding: 12px 16px;
+    font-size: 0.85rem;
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 993px) {
+  .menu-btn {
+    display: none !important;
+  }
+
+  .dropdown-menu {
+    display: none !important;
+  }
+}
+
+/* ==================== FILTROS PRODUCTOS ==================== */
+
+.productos-filtros {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap; /* 🔥 clave para responsive */
+  gap: 10px;
+  margin: 25px 0 30px;
+}
+
+.filtro-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 50px;
+  background: #eee;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.filtro-btn.active {
+  background: linear-gradient(135deg, #d4145a, #ff4e91);
+  color: white;
+  box-shadow: 0 4px 12px rgba(212,20,90,0.3);
+}
+
+.filtro-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* MÓVIL FILTROS */
+@media (max-width: 600px) {
+  .productos-filtros {
+    gap: 8px;
+  }
+
+  .filtro-btn {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ===== FIX FORZADO VALORES ===== */
+
+.valores-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 20px !important;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .valores-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* MÓVIL */
+@media (max-width: 500px) {
+  .valores-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* TARJETAS */
+.valor-tag {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ================= PILARES COMPLETO ================= */
+
+.pilares {
+  padding: 100px 20px;
+  background: var(--light-bg);
+  text-align: center;
+}
+
+/* TITULO */
+.section-eyebrow {
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+  letter-spacing: 4px;
+  font-weight: 600;
+}
+
+/* GRID PRINCIPAL */
+.pilares-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 3); /* 🔥 tamaño grande */
+  justify-content: center; /* 🔥 centrado */
+  gap: 30px;
+  margin: 0 auto;
+}
+
+/* TARJETAS */
+.pilar-card {
+  padding: 40px 30px;
+  border-radius: 16px;
+  text-align: center;
+  transition: all 0.35s ease;
+  cursor: default;
+}
+
+/* COLORES */
+.pilar-card.white {
+  background: #fff;
+  color: #222;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.pilar-card.pink {
+  background: var(--magenta);
+  color: #fff;
+  box-shadow: 0 10px 25px rgba(224,0,110,0.25);
+}
+
+.pilar-card.dark {
+  background: #1a1a1a;
+  color: #fff;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* ICONO */
+.pilar-icon {
+  font-size: 2.6rem;
+  margin-bottom: 16px;
+  display: block;
+}
+
+/* TITULO */
+.pilar-card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+/* TEXTO */
+.pilar-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+/* HOVER PRO */
+.pilar-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.18);
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* TABLET */
+@media (max-width: 1000px) {
+  .pilares-grid {
+    grid-template-columns: repeat(1, 3);
+  }
+}
+
+/* MÓVIL */
+@media (max-width: 600px) {
+  .pilares-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pilares {
+    padding: 70px 15px;
+  }
+}

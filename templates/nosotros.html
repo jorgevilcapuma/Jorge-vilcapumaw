@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block title %}Tuta Wayta – Nosotros{% endblock %}
+
+{% block content %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/nosotros.css') }}?v=20260420"/>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Nosotros</h1>
+    <p>Cultivando el futuro de la pitahaya orgánica con raíces de tradición y excelencia.</p>
+  </div>
+</section>
+
+<!-- PILARES -->
+<section class="pilares">
+  <p class="section-eyebrow" style="font-size: 1.1rem; letter-spacing: 4px; font-weight: 600;">
+  Nuestros Pilares
+  </p>
+  <div class="pilares-grid">
+    <div class="pilar-card white reveal">
+      <span class="pilar-icon">🕐</span>
+      <h3>Historia</h3>
+      <p>
+        Nacimos como una asociación de productores comprometidos con revalorizar la tierra. 
+        Hoy consolidamos una cadena productiva enfocada en calidad, trazabilidad y acceso a mercados nacionales e internacionales.
+      </p>
+    </div>
+    <div class="pilar-card pink reveal">
+      <span class="pilar-icon">🚀</span>
+      <h3>Misión</h3>
+      <p>
+        Producir y comercializar pitahaya orgánica bajo estándares técnicos y sostenibles, 
+        garantizando inocuidad, calidad exportable y desarrollo económico para nuestros socios.
+      </p>
+    </div>
+    <div class="pilar-card dark reveal">
+      <span class="pilar-icon">👁️</span>
+      <h3>Visión</h3>
+      <p>
+        Posicionarnos como referente en pitahaya premium peruana, destacando por certificaciones, 
+        innovación agrícola y reconocimiento en mercados internacionales.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="valores" style="text-align:center; padding:60px 20px;">
+
+  <h2 class="section-title reveal" style="font-size:32px; margin-bottom:10px;">
+    Nuestros Valores
+  </h2>
+
+  <p style="max-width:600px; margin:0 auto 40px; color:#666; font-size:16px;">
+    Principios que representan nuestra identidad y compromiso con la calidad, el medio ambiente y el desarrollo sostenible.
+  </p>
+
+  <div class="valores-grid reveal" 
+       style="display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; max-width:900px; margin:0 auto;">
+
+    <!-- ITEM -->
+    <div class="valor-tag" onclick="openCard(this)" 
+         style="cursor:pointer; padding:20px; border-radius:12px; transition:0.3s;
+                display:flex; flex-direction:column; align-items:center; text-align:center;">
+      <span class="vi">♻️</span>
+      <div style="margin-top:8px; font-weight:600;">Sostenibilidad</div>
+      <div class="desc">
+        <p style="font-size:13px; margin-top:8px;">
+          Compromiso absoluto con el ciclo vital del medio ambiente, regenerando el suelo para futuras generaciones.
+        </p>
+      </div>
+    </div>
+    <div class="valor-tag" onclick="openCard(this)" 
+         style="cursor:pointer; padding:20px; border-radius:12px; transition:0.3s;
+                display:flex; flex-direction:column; align-items:center; text-align:center;">
+      <span class="vi">🤝</span>
+      <div style="margin-top:8px; font-weight:600;">Asociatividad</div>
+      <div class="desc">
+        <p style="font-size:13px; margin-top:8px;">
+          La fuerza colectiva de nuestros 30 productores permite llevar la mejor fruta del mundo a su mesa.
+        </p>
+      </div>
+    </div>
+    <div class="valor-tag" onclick="openCard(this)" 
+         style="cursor:pointer; padding:20px; border-radius:12px; transition:0.3s;
+                display:flex; flex-direction:column; align-items:center; text-align:center;">
+      <span class="vi">⭐</span>
+      <div style="margin-top:8px; font-weight:600;">Calidad</div>
+      <div class="desc">
+        <p style="font-size:13px; margin-top:8px;">
+          Perseguimos la excelencia técnica en cada fruto, desde el tamaño hasta el nivel de grados Brix.
+        </p>
+      </div>
+    </div>
+    <div class="valor-tag" onclick="openCard(this)" 
+         style="cursor:pointer; padding:20px; border-radius:12px; transition:0.3s;
+                display:flex; flex-direction:column; align-items:center; text-align:center;">
+      <span class="vi">🌿</span>
+      <div style="margin-top:8px; font-weight:600;">Orgánico</div>
+      <div class="desc">
+        <p style="font-size:13px; margin-top:8px;">
+          Cultivo natural puro, libre de químicos sintéticos, respetando la biodiversidad del ecosistema.
+        </p>
+      </div>
+    </div>
+    <div class="valor-tag" onclick="openCard(this)" 
+         style="cursor:pointer; padding:20px; border-radius:12px; transition:0.3s;
+                display:flex; flex-direction:column; align-items:center; text-align:center;">
+      <span class="vi">⚖️</span>
+      <div style="margin-top:8px; font-weight:600;">Igualdad</div>
+      <div class="desc">
+        <p style="font-size:13px; margin-top:8px;">
+          Equidad real entre hombres y mujeres asociados, garantizando voz y voto en todas las esferas.
+        </p>
+      </div>
+    </div>
+    <div class="valor-tag" onclick="openCard(this)" 
+         style="cursor:pointer; padding:20px; border-radius:12px; transition:0.3s;
+                display:flex; flex-direction:column; align-items:center; text-align:center;">
+      <span class="vi">📈</span>
+      <div style="margin-top:8px; font-weight:600;">Crecimiento</div>
+      <div class="desc">
+        <p style="font-size:13px; margin-top:8px;">
+          Desarrollo sostenible y expansión constante para asegurar la prosperidad de nuestras familias.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="equipo">
+  <h2 class="section-title reveal">Equipo</h2>
+  <div class="equipo-grid">
+    <div class="miembro reveal">
+      <div class="miembro-photo-wrap">
+        <div class="miembro-bg">
+          <img src="{{ url_for('static', filename='img/pitahaya_American_beauty.png') }}" alt="decoracion"/>
+        </div>
+        <img class="miembro-avatar" src="{{ url_for('static', filename='img/presidenta.png') }}" alt="Kelly Maynard"/>
+      </div>
+      <h4>Kelly Maynard</h4>
+      <span class="role">Presidenta</span>
+      <p>Lidera con visión estratégica la Dirección Comercial en toda América.</p>
+      <a href="#" class="view-more">Ver perfil</a>
+    </div>
+
+    <div class="miembro reveal">
+      <div class="miembro-photo-wrap">
+        <div class="miembro-bg">
+          <img src="{{ url_for('static', filename='img/dragon-fruit-2343883_960_720.jpg') }}" alt="decoracion"/>
+        </div>
+        <img class="miembro-avatar" src="{{ url_for('static', filename='img/vicepresidenta.png') }}" alt="Talia Rodríguez"/>
+      </div>
+      <h4>Talia Rodríguez</h4>
+      <span class="role">Vicepresidenta</span>
+      <p>Construye la calidad orgánica en campo y el vínculo con el cliente final.</p>
+      <a href="#" class="view-more">Ver perfil</a>
+    </div>
+
+    <div class="miembro reveal">
+      <div class="miembro-photo-wrap">
+        <div class="miembro-bg group-bg">
+          <div class="overlay-count">
+            <span class="num">+30</span>
+          </div>
+        </div>
+      </div>
+      <h4>Nuestra Familia</h4>
+      <span class="role">Equipo Interno</span>
+      <p>Socios y colaboradores que hacen posible el ecosistema cada día.</p>
+      <a href="/equipo" class="view-more">Ver equipo completo</a>
+    </div>
+
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/animacionvalores.js') }}?v=20260420"></script>
+
+{% endblock %}

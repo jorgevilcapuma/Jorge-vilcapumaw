@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuta Wayta - Detalle Producto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=20260419"/>
+  <link rel="stylesheet" href="/static/css/modooscuro.css" />
+  <link rel="stylesheet" href="/static/css/menu.css" />
+  <link rel="stylesheet" href="/static/css/detalle.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/carrusel2.css') }}?v=20260420"/>
+
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">
+      <svg width="22" height="22" viewBox="0 0 100 100" fill="white" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;margin-right:7px;">
+        <ellipse cx="35" cy="35" rx="14" ry="22" transform="rotate(-45 35 35)" fill="white" opacity="0.95"/>
+        <ellipse cx="65" cy="35" rx="14" ry="22" transform="rotate(45 65 35)" fill="white" opacity="0.95"/>
+        <ellipse cx="35" cy="65" rx="14" ry="22" transform="rotate(45 35 65)" fill="white" opacity="0.95"/>
+        <ellipse cx="65" cy="65" rx="14" ry="22" transform="rotate(-45 65 65)" fill="white" opacity="0.95"/>
+        <circle cx="50" cy="50" r="13" fill="white"/>
+        <circle cx="50" cy="50" r="7" fill="#e0006e"/>
+      </svg>
+      Tuta Wayta
+    </div>
+    <ul class="nav-links">
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/productos" class="active">Productos</a></li>
+      <li><a href="/nosotros">Nosotros</a></li>
+      <li><a href="/contacto">Contacto</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-btn desktop-btn">Escríbenos</button>
+      <button class="nav-btn nav-theme-btn desktop-btn" id="themeToggle" type="button" aria-label="Cambiar tema">
+        <span id="themeIcon" class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+        <span id="themeLabel">Modo oscuro</span>
+      </button>
+    </div>
+
+    <button class="menu-btn" id="menuBtn">☰ Menú</button>
+  </nav>
+
+  <div class="dropdown-menu" id="dropdownMenu">
+    <a href="/">Inicio</a>
+    <a href="/productos">Productos</a>
+    <a href="/nosotros">Nosotros</a>
+    <a href="/contacto">Contacto</a>
+    <a href="#" id="themeToggleMobile">Modo oscuro</a>
+    <a href="#">Escríbenos</a>
+  </div>
+
+<main class="detalle-page">
+    <section class="wrap">
+      <div class="img-box">
+        <img id="img" src="/static/img/Pitahaya_fresca.avif" alt="Producto" />
+      </div>
+
+      <div class="info-box">
+        <p id="etiqueta" class="eyebrow">Pitahaya Orgánica</p>
+        <p id="titulo" class="titulo">El Tesoro del Valle</p>
+        <h1 id="nombre" class="nombre">Pitahaya Fresca</h1>
+        <p id="descripcion" class="desc">Detalle del producto.</p>
+
+        <div class="grid">
+          <div class="card"><p class="k">ORIEN</p><p id="origen" class="v">Cañete, Perú</p></div>
+          <div class="card"><p class="k">MANEJO</p><p id="certificacion" class="v">100% Orgánico</p></div>
+          <div class="card"><p class="k">VARIEDAD</p><p id="variedad" class="v">American Beauty</p></div>
+          <div class="card"><p class="k">TEMPORADA</p><p id="temporada" class="v">Octubre - Enero</p></div>
+        </div>
+
+        <div class="bondades-section">
+          <h3 class="bondades-title">Bondades Naturales</h3>
+          <ul id="bondades" class="bondades-list">
+            <li>Rica en Vitamina C</li>
+            <li>Apto para Diabéticos</li>
+            <li>Antioxidantes Naturales</li>
+            <li>Laxante Natural</li>
+          </ul>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="button">Hacer Pedido Directo <span class="arrow">→</span></button>
+          <a class="btn btn-secondary" href="/productos">Volver al Catálogo</a>
+        </div>
+      </div>
+    </section>
+
+   <section class="related">
+  <div class="header">
+    <h2>También te puede interesar</h2>
+
+    <div class="controls">
+      <button class="carousel-btn prev">&#10094;</button>
+      <button class="carousel-btn next">&#10095;</button>
+    </div>
+  </div>
+
+  <div class="carousel-container">
+    <div id="related" class="carousel-track"></div>
+  </div>
+</section>
+
+<!-- ================= CONTENIDO ================= -->
+{% block content %}{% endblock %}
+
+<!-- ================= FOOTER ================= -->
+<footer id="contacto">
+  <div class="footer-grid">
+    
+    <div class="footer-brand">
+      <h3 class="footer-title">Tuta Wayta</h3>
+      <p>Empresa de Pitahaya Orgánica al servicio del sector del Perú.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="footer-title">Lugares</h4>
+      <ul>
+        <li><a href="#">Política de Privacidad</a></li>
+        <li><a href="#">Términos de Servicio</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="footer-title">Empresa</h4>
+      <ul>
+        <li><a href="#">Sostenibilidad</a></li>
+        <li><a href="#">Prensa</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="footer-title">Contacto</h4>
+      <ul>
+        <li><a href="#">info@tutawayta.org</a></li>
+      </ul>
+    </div>
+  </div>
+ <div class="footer-bottom">
+  <div style="text-align: center; width: 100%; padding: 0px 0;">
+    <span>© 2025 Tuta Wayta – Todos los derechos reservados</span>
+  </div>
+</div>
+</footer>
+
+  </main>
+  
+
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/modooscuro.js"></script>
+  <script src="/static/js/menu.js"></script>
+  <script src="/static/js/detalle.js"></script>
+  <script src="{{ url_for('static', filename='js/carrusel2.js') }}?v=20260420"></script>
+
+</body>
+</html>

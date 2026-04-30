@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tuta Wayta - Productos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=20260419"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/modooscuro.css') }}?v=20260419"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/menu.css') }}?v=20260419"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}?v=20260419"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/carrusel.css') }}?v=20260420"/>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <svg width="22" height="22" viewBox="0 0 100 100" fill="white" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;margin-right:7px;">
+      <ellipse cx="35" cy="35" rx="14" ry="22" transform="rotate(-45 35 35)" fill="white" opacity="0.95"/>
+      <ellipse cx="65" cy="35" rx="14" ry="22" transform="rotate(45 65 35)" fill="white" opacity="0.95"/>
+      <ellipse cx="35" cy="65" rx="14" ry="22" transform="rotate(45 35 65)" fill="white" opacity="0.95"/>
+      <ellipse cx="65" cy="65" rx="14" ry="22" transform="rotate(-45 65 65)" fill="white" opacity="0.95"/>
+      <circle cx="50" cy="50" r="13" fill="white"/>
+      <circle cx="50" cy="50" r="7" fill="#e0006e"/>
+    </svg>
+    Tuta Wayta
+  </div>
+  <ul class="nav-links">
+    <li><a href="{{ url_for('index') }}">Inicio</a></li>
+    <li><a href="{{ url_for('productos') }}">Productos</a></li>
+    <li><a href="{{ url_for('nosotros') }}">Nosotros</a></li>
+    <li><a href="{{ url_for('galeria') }}">Galería</a></li>
+    <li><a href="{{ url_for('contacto') }}">Contacto</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-btn nav-theme-btn desktop-btn" type="button">Escríbenos</button>
+    <button class="nav-btn nav-theme-btn desktop-btn" id="themeToggle" type="button" aria-label="Cambiar tema">
+      <span id="themeLabel">Modo oscuro</span>
+    </button>
+  </div>
+  <button class="menu-btn" id="menuBtn">☰ Menú</button>
+</nav>
+
+<div class="dropdown-menu" id="dropdownMenu">
+  <a href="{{ url_for('index') }}">Inicio</a>
+  <a href="{{ url_for('productos') }}">Productos</a>
+  <a href="{{ url_for('nosotros') }}">Nosotros</a>
+  <a href="{{ url_for('galeria') }}">Galería</a>
+  <a href="{{ url_for('contacto') }}">Contacto</a>
+  <a href="#" id="themeToggleMobile">Modo oscuro</a>
+  <a href="#">Escríbenos</a>
+</div>
+
+<main>
+  <section class="productos-hero">
+    <p class="productos-eyebrow">Catálogo Orgánico</p>
+    <h1 class="productos-title">Nuestros <span>PRODUCTOS</span></h1>
+  </section>
+
+  <p class="productos-desc" style="text-align: center; max-width: 800px; margin: 2rem auto;">
+    Descubre la esencia de la pitahaya peruana transformada en delicias artesanales,<br>
+    cultivadas con prácticas 100% sostenibles.
+  </p>
+
+  <div class="productos-filtros">
+    <button class="filtro-btn active" data-filter="all">Todos</button>
+    <button class="filtro-btn" data-filter="fruta">Fruta</button>
+    <button class="filtro-btn" data-filter="derivados">Derivados</button>
+    <button class="filtro-btn" data-filter="organicos">Orgánicos</button>
+  </div>
+
+  <div class="productos-grid">
+    <div class="product-card reveal" data-category="all">
+      <img src="{{ url_for('static', filename='img/Pitahaya_fresca.avif') }}" alt="Pitahaya Fresca"/>
+      <div class="product-info">
+        <h3>Pitahaya Fresca</h3>
+        <p>Cosechada en su punto exacto de madurez para máximo sabor y nutrición.</p>
+        <a href="{{ url_for('detalles') }}?p=1" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="derivados">
+      <img src="https://th.bing.com/th/id/OIP.fyAW1D2x-d39bdZqlx2vpQHaHW?w=175&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Helado de Pitahaya"/>
+      <div class="product-info">
+        <h3>Helado de Pitahaya</h3>
+        <p>Refrescante helado artesanal elaborado con pulpa natural de pitahaya.</p>
+        <a href="{{ url_for('detalles') }}?p=9" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="derivados">
+      <img src="{{ url_for('static', filename='img/mermelada artesanal.png') }}" alt="Mermelada"/>
+      <div class="product-info">
+        <h3>Mermelada Artesanal</h3>
+        <p>Elaborada sin conservantes, con pitahaya orgánica 100% peruana.</p>
+        <a href="{{ url_for('detalles') }}?p=2" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="derivados">
+      <img src="{{ url_for('static', filename='img/MermeladaP.png') }}" alt="Mermelada Premium"/>
+      <div class="product-info">
+        <h3>Mermelada Premium</h3>
+        <p>Edición especial con mayor concentración de fruta y sabor intenso.</p>
+        <a href="{{ url_for('detalles') }}?p=3" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="derivados">
+      <img src="{{ url_for('static', filename='img/Nectar Natural.png') }}" alt="Néctar Natural"/>
+      <div class="product-info">
+        <h3>Néctar Natural</h3>
+        <p>Bebida refrescante con jugo puro de pitahaya, sin azúcar añadida.</p>
+        <a href="{{ url_for('detalles') }}?p=4" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="organicos">
+      <img src="{{ url_for('static', filename='img/packEspecial.jpeg') }}" alt="Pack Especial"/>
+      <div class="product-info">
+        <h3>Pack Especial</h3>
+        <p>Combinación curada de nuestros mejores productos en una caja regalo.</p>
+        <a href="{{ url_for('detalles') }}?p=5" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="derivados">
+      <img src="{{ url_for('static', filename='img/pulpa deshidratada.png') }}" alt="Pulpa Deshidratada"/>
+      <div class="product-info">
+        <h3>Pulpa Deshidratada</h3>
+        <p>Concentrado de pitahaya para smoothies, postres y recetas saludables.</p>
+        <a href="{{ url_for('detalles') }}?p=6" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="derivados">
+      <img src="{{ url_for('static', filename='img/yogurt_de_pitahaya.png') }}" alt="Yogurt"/>
+      <div class="product-info">
+        <h3>Yogurt de Pitahaya</h3>
+        <p>Cremoso, natural y lleno del sabor único de nuestra pitahaya orgánica.</p>
+        <a href="{{ url_for('detalles') }}?p=7" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="derivados">
+      <img src="{{ url_for('static', filename='img/yogurt_Premium.png') }}" alt="Yogurt Premium"/>
+      <div class="product-info">
+        <h3>Yogurt Premium</h3>
+        <p>Con trozos reales de pitahaya fresca y sin colorantes artificiales.</p>
+        <a href="{{ url_for('detalles') }}?p=8" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="fruta">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTLl4KKCtKnRGcUeNP5qNdx7WRjHmnV51rVXS151Ip9njCyFVtLRPT4b7DyTPUx7nigF84uMAWr1L4LZTxb-N8hOlAijHK63NqhJT7Ehe9tg4Gpof66-6GH9zBiaS12dc-nBT6W4iOpR8EulfrIrWdBwB5lMqYlVWzKWVACCb82ORfhp8YriGCfCMhIco4pOY0AIPnvsh9KwQWLD0ViLMmgItfJXiLZudKEKPYsVUt3m2WDl9hqAaRZ7OqxJwk1ji-tDLznbV03fk" alt="Pitahaya American Beauty"/>
+      <div class="product-info">
+        <h3>Pitahaya American Beauty</h3>
+        <p>Exquisito sabor dulce con notas de bayas y pulpa fucsia.</p>
+        <a href="{{ url_for('detalles') }}?p=101" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="organicos">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyLdQsSKmOn5tNNkYnfKgHhOkMzxUB65yP5LU2GA-pgD8CbbqVefOcKv5fSIJAwTbdkFm0qU_P46kHUowN2sFqMs2IW_tMJliw33Fnzj2OcyckZSPIxo82DXRSuFL71w7GvnHJRxfR-mXxXDdytlTX9pLjvSB8BXxFNlB0obqx73evHLK1rPhZgDr6EWB8kzhduomat5-ScPLml29pqiklwAaklYStMj0e8l3R97yI32zdfO4WL9dL-6AMIAszye-CGL_krO11Yg8" alt="Néctar Orgánico"/>
+      <div class="product-info">
+        <h3>Néctar de Pitahaya 100% Natural Orgánico</h3>
+        <p>Bebida prensada en frío, sin azúcar ni conservantes.</p>
+        <a href="{{ url_for('detalles') }}?p=109" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="organicos">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4AZ1vco6baTcCSfV44wqJnR1IGVu57Y8ZYTLUwSRuEY_ZVTneMVBGTlyqQbgDfnwlDH57VTZATmOQYWsO9CF2IeC5h3tpbB8_Nmg90kQTnvaRh_6lgVi-OuRZcKlrqF6cOaAXpGlcCt2QJr6UaIFaRXFTMT6IutpRnGElQjLBSthbvfAnHBE_kng0SUQjnoExDHy3ReE9qCZQt3CCKS6ziRbwEmAhesgQ9w_Xva0qDIZ3Xbn-3Swtzl4ErP5ShBPunzAcONtt6Es" alt="Mermelada Orgánica"/>
+      <div class="product-info">
+        <h3>Mermelada Artesanal Orgánica</h3>
+        <p>Elaborada con fruta orgánica y panela natural.</p>
+        <a href="{{ url_for('detalles') }}?p=110" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="organicos">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8bnrCbtULtFesD2EKjO2vNFoBof8rdWR5pnRK15HcjmXETWTIknvQR6zEiipO_PSQce-uj3yqXqpYVP86NlfOKALJCInBkLzzNPvYdSmQ5TYLUGmToYdjNu1MvJrUE0XIFpt777o12LyC3CLRBcDXI4_CEtTwIDnDhQAgiIJsg1RCr4buo8ABiFXig9rQhnYj8t4yUe1TzMF3oT1FGC3fFLFq9zeKKOrVsJ3oLJvH0Jw4joJ3nuZ1pJGoXoxoTwGnCMp3QDYGFnw" alt="Yogur Orgánico"/>
+      <div class="product-info">
+        <h3>Yogur Griego con Pitahaya Orgánica</h3>
+        <p>Yogur probiótico con pitahaya fresca.</p>
+        <a href="{{ url_for('detalles') }}?p=111" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="organicos">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmKt-KfnQ0k4VkN299mokfaPeyKAx-pWLkoGJefbE1gB3drAG_N9wthVpeqz0W_bk02gutjZZVo4qT4v3VU3BgsKWKAg1oeafDqcKKZyOQacHqlLG3wLi-NLCT8CJYtbcjM2_XfegR8FGZC_FnK5py4nvSAdARpJHRwIycgFHg6tCiUiUi2AXSv4f2FP3EBVaOGgoYlIUvolu-VowO4CnH-6Q5nv_4PSnuArl3nJ8cIBsiRF6mtxSSMkKvIOuW1Ci5Cpvj3vxMPrM" alt="Pulpa Orgánica"/>
+      <div class="product-info">
+        <h3>Pulpa Deshidratada Orgánica</h3>
+        <p>Snack natural que conserva sus nutrientes.</p>
+        <a href="{{ url_for('detalles') }}?p=112" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="organicos">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8Fu8Y7pQZAmyCzA_Ae-KxJzuuiMLf67y47QpbHLQjJpyCJ0jl3xoDsk2o6jvKGsUk8RF7Xdd5zLUbTRj9jWuYpzgr5nqCr9jLQ9iwm5OlADn5TyT5I3OWAW1xdivUh41opQEXUx0aESrWTFJ2NYoGIBdNGJJ4jh9Mi67_HW6pnalWwsafV05XHtML23Q63O9a56vEPN6mBMfmB9OqJrXFcBhgfI4LxGPgCb4rU6u6Xdoq1_Y7kNmaA64_QONRyy5U3Ip_L3JGkm0" alt="Extracto Orgánico"/>
+      <div class="product-info">
+        <h3>Extracto de Pitahaya Concentrado Orgánico</h3>
+        <p>Súper alimento rico en antioxidantes.</p>
+        <a href="{{ url_for('detalles') }}?p=113" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="organicos">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsUnB0vMadsjLjk8nW_8gk0yaSjIeHz9QifyMrNe-ZFJn0i6Kfq9ZIotP3QnVBlorWHL5d-zFxXHqQDK3396t2VgkJrtUxtI4WWnEUgXCDWsNSAJDgmG2RLblHM7dB1cbr6Wgf04Yl0yZqGEu_Br_klYRAC2tC8MzbrwyOfdGtCnOEMaNlnGbRG5U0qF3_IHFaim76P7dH_XDoBH5mFxyHWcERSJa8rDylDcNpHWDQ6RMlGCaNn3tU7iZ9OPC4xcNq3rOud4PzMzQ" alt="Pitahaya Orgánica"/>
+      <div class="product-info">
+        <h3>Pitahaya Híbrida Orgánica Seleccionada</h3>
+        <p>Variedad orgánica sin químicos, más carnosa y grande.</p>
+        <a href="{{ url_for('detalles') }}?p=114" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="organicos">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM2YgCkGfFiddjYP0PO9N7eW_q10BN5cQTvvmwOht9-rUESaUsjvrboLEP4LIHWj13ZcqQ-k7qjp0l1k_8Wnyl-tqzEiYX5rRFxmLpwWWuU09gytMjCJsT1fplfpxYB6UuRUeIp9E6ah8GbPxMvUmChTqI8h5Gf0aQzGMM_4MC_lHnqAdsJZ54mczSFUCCEag8PbLvvaOt2LaZlaEXmsU8n9FaMo1wzLwZODr_xhdbqWOUCNSYfw6uUyWQXN5wLHIWE7H9Vdibe-k" alt="Néctar Premium"/>
+      <div class="product-info">
+        <h3>Néctar Premium Orgánico</h3>
+        <p>Extraído en frío para conservar vitaminas y enzimas naturales.</p>
+        <a href="{{ url_for('detalles') }}?p=115" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="organicos">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq43iPilE3gWbGxEFEOtRFedeEMmaY3TnlENXNIClqlPHxL-ZQKDWX_z9X_FfLrYE5hSbCT_cxkbXjbll0NzT-9edQSw0L7wQOAzjr2yOeX4uP94TjexKYG9RD1DcGeLQ9nl2EuCEGE3zlhbqTZLG8Zgzd_vtK_Xh_NDZ0PGtSogXYRL8vJW15WGNmqLe-GBmpvuFPzuBJ6-cc1fh3GMM82-2-mH40ESjrrlbfZ0ykR9R6H_-jtU7QgkJumAgqKAFzxZgyfKQQs8s" alt="Snacks"/>
+      <div class="product-info">
+        <h3>Snacks Deshidratados Orgánicos</h3>
+        <p>Láminas crujientes sin aditivos, deshidratadas a baja temperatura.</p>
+        <a href="{{ url_for('detalles') }}?p=116" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="organicos">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQSNtOQHDrX_hGnTUZWdzAge5ieV3G7XruXdO4YbbjENONqFn_Pr9eLKTjY7hIZXwkFWHlEm1x4G9A41DIhyHGS1RHUVmEPLpfuekrrClBPxB2Yvf0CB3m5BVO_kpZliOJfd9x1Hf2h9lr-VUwRJMA2b4hQi-7LQgF5fdVEkJqU3_VYx0lo5Xnkpb8rVx6ax7rzx52Lfg9YsDZ7LOFJFsRcgjc5aSo51VXqYSge1P_32u0ZR_ZE8KLO6n_HuIkZwG5EyCEegqZ8fk" alt="Jarabe"/>
+      <div class="product-info">
+        <h3>Jarabe Botánico Orgánico</h3>
+        <p>Endulzante natural rico en fibra prebiótica.</p>
+        <a href="{{ url_for('detalles') }}?p=117" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="derivados">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTkfcU2_QtwwBGTIKiNLQDNikSRF-V3InAqVvvbZaICaVNMxxyQixmUzvKanMr3RDdv8kLYYNAAAhw64rZCFuONOXOU3JFEIXZKxMjPxPIIvoaJ7ZetT_wMkeaiejkjYElBCHpbZNpesEhFli6t51K_FWARohCFrCEdGCb7p5zh4fVDHBvJ5nj6We0ZUcBk0RYodSUcLAuk4RXDPep1SqRpg1R_KDLvK98b6GixB8AK5LSGLt5XW-a9DPk4EtOE4MAxWt39TEtGsk" alt="Pulpa Concentrada"/>
+      <div class="product-info">
+        <h3>Pulpa Concentrada de Pitahaya</h3>
+        <p>100% natural, sin azúcares añadidos ni conservantes.</p>
+        <a href="{{ url_for('detalles') }}?p=118" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="derivados">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnNO_80Tck81j-fIHbLcTi0QFZO08lvMZBfehQx7Ag8KzAmzXETTtDqjOl_UQit2729PuSpUUQvqfxHRbrSlkQG2aur6s79Mg1NysVvIozlzneXtfMYpYHQgC6AEOvNV7VuD5rPpEwMPBVQnq1PJMdcxbIrMWodahoBTpzZBLyJC3wZWJjNQhXVrssal5wdo-FSOOLB9fzZHxxkwc-7n97scCFBTgLijqbTGGNIXRTzQ_0r5VskJBnqPOlWzYyLOZL9XIoz2oKvGI" alt="Mermelada"/>
+      <div class="product-info">
+        <h3>Mermelada de Pitahaya Artesanal</h3>
+        <p>Elaborada a fuego lento con fruta natural.</p>
+        <a href="{{ url_for('detalles') }}?p=119" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="fruta">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxYpi47FKQRfWw5aPqzrreHCxh7DwwePAsrOdBe3yl3XXFt3KOHssG9iVx_NwgEr_hzs0UDzYMW7rRjfm_qQnjqh2_u18eYbNt0QzyupwbNcu2Pz4Y4BeTa2ieHrovv67l4yPc3m2hDfhTjnBtfj7X_BwPLlUkR0d_0F9VZAZjsE-h7vSorrzxpB_kRgARmM0zXv8lZXWse9F3AM_iLG0CG9oKTtqUD2PQHFhQoibbTGRv9_LdQBhgpegySyeMmw8kB2LGL3kvKSc" alt="Palora"/>
+      <div class="product-info">
+        <h3>Pitahaya Amarilla Palora</h3>
+        <p>La más dulce, ideal para digestión y energía natural.</p>
+        <a href="{{ url_for('detalles') }}?p=102" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="fruta">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp78Dy7xuziHHbgpfG3C1hCO2rUvVn8vsCU6mzpGYwBmlaxKR-aiF1oSVhIhhaS14rj4hWfADc8T6jULRzn9YQSOhLqCTU8IRiSST3RtSWVuNAn6-qTVnphjeUr2kJ8MgWjTwfWhwHhvy7XjzpJUTtw_ckwrNCmr6mChZkGbHgnCRvMw_dQwp6bfLaPQeC0h_3nhVM3z0fII8LkJ2crMdm3J87FdncE__PqhXGGC_l-cMqVkwgklcpcW6A85qkdgHZbLGZMUTCexM" alt="Tesoro"/>
+      <div class="product-info">
+        <h3>Pitahaya Híbrida Tesoro</h3>
+        <p>Equilibrio perfecto entre dulzor y acidez.</p>
+        <a href="{{ url_for('detalles') }}?p=103" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="fruta">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2Gdhm_nNnW7xRQryDb1rhexDVw4h1rB_9iCgBjbppoVc881vtH-OOco9WCGusY8w1h2r0o9nRvEH3hMnjUClcExqffnf1ItS18-ERcTlkKz-h222hL1HKhIRS0BY8L5omEsi2cHrwQxx6pg0U219S6FTltl6aNPA3k4qrt0HQyUqoeKhLDChBPlIl8JEfBXFg2gG_RpS2WiOTm9TFCYmVkBcGJOiSsi0J7jXd98SwY0IVhjBzzP6ts5E4XpIp8MK8RxbhcIOQihU" alt="Blanca"/>
+      <div class="product-info">
+        <h3>Pitahaya Blanca</h3>
+        <p>Ligera, refrescante y perfecta para dietas saludables.</p>
+        <a href="{{ url_for('detalles') }}?p=104" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="fruta">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-ygU9KqOH-eyE8AVPUSGPb3tGz42X24pA092E59IlM7zYrSlXqwysod6JzTbu1iaEPX_AwjrbYDqZ5e7z37Ue-XlrkENBjlRyDnNj-IJbHKy-pDDW0bxo1Nb00-ddzwWl_I3WNhFvAyZUA_J2ABjlISMZubbih5G2RKwr57lZ1fxagmU8lbx0OL4x0w9vW8O3tCUqZzM8ImXxGpMfvv3gVyOtCmyyq4yWhO0n13VmZG6-Erfj-p8N4bRl0WsOulAwJlB-8dtg8e8" alt="Roja"/>
+      <div class="product-info">
+        <h3>Pitahaya Roja</h3>
+        <p>Alta en vitamina C y antioxidantes.</p>
+        <a href="{{ url_for('detalles') }}?p=105" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="fruta">
+      <img src="https://imgmedia.larepublica.pe/1000x590/larepublica/original/2024/11/10/6423a555f8db2c6ea92e5e4d.webp" alt="Golden"/>
+      <div class="product-info">
+        <h3>Pitahaya Golden Dragon</h3>
+        <p>Variedad dorada de piel lisa, apreciada por su aroma floral y textura sedosa.</p>
+        <a href="{{ url_for('detalles') }}?p=106" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="fruta">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr-20sfjy3JAxY4neb7IhNTEpXf54ckmB9BUrXSelyzOYjPOdkkN7OF-1AMN7fPVqRubrVsqtWFuOEGMjmZ2nwg1irFDELVj3NA4oA0XAI21_lf3dWkzgJvoyfWld4YI-Apx3lR8VQ1bmiwhAZzd53vid_CVz6FGYtj4jJ3yVEjWfpf_E49eQwSyQgAr5-bITs_uaybNyI3O_JzPRk4GYO82pjM-d3aZxwyKUuArbH9gYa7w2Mx6zARJnhWC4Am7k-To1KSbXt9_Y" alt="Purpura"/>
+      <div class="product-info">
+        <h3>Pitahaya Purpúrea</h3>
+        <p>Rica en antocianinas y color vibrante.</p>
+        <a href="{{ url_for('detalles') }}?p=107" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="fruta">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_TpOYjLi1KxvjYKKz7F8TJlmxxdCGp6HO-eXJ3K6l-Wd1RXvUVYt9VeluNh1eMdqHAqbHYc4Glt3pycAPjjXI_qGxgilA0QLNK22eAcqHYUVvp0ciGw-LNbvdeoxlhlaXqu49q9jFSkJ-2L201Sw2XR5VrGuraDXD7Uum5PTrAtX0oUkY-0V4ySTdX57j7qKh7x_HqXRlmyE6_vu1YusuCRsi6h_4trulQCQ7VHfbBFD5bPQhJahOLE0ignv3qreGbYAN9rwQ8iY" alt="Vietnam"/>
+      <div class="product-info">
+        <h3>Pitahaya Vietnam</h3>
+        <p>Alta frescura y gran tiempo de conservación.</p>
+        <a href="{{ url_for('detalles') }}?p=108" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-category="fruta">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKrtTfvsz_REcJ9rzVSemYgPKWoi7jFA8hZi1XgRFbaB_2AfT76kUyJtIrz0_88HUjG3uYXWXBYHAGz0P5neLZcWAsrjp1oIkGDSHkhdjz9BYtcBJK2qNIvkmMcLFr1kwYzYGKdWlC-OLE4QXEQp3aTr5I9AZgilup4km7vjvcFNBZ8lrUpSWExDP7SaSf0pbrzEtt5PEVxNOk56MS6IZJO6aOpxfww97ey7AkWBDHKE3tNcn0NCvm7zmzRwhCyk14PuubPd9dkx4" alt="Costa Rica"/>
+      <div class="product-info">
+        <h3>Pitahaya Costa Rica</h3>
+        <p>Frutos grandes y sabor sumamente intenso.</p>
+        <a href="{{ url_for('detalles') }}?p=120" class="product-btn">Ver detalles</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= CONTENIDO ================= -->
+{% block content %}{% endblock %}
+
+<!-- ================= FOOTER ================= -->
+<footer id="contacto">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Tuta Wayta</h3>
+      <p>Empresa de Pitahaya Orgánica al servicio del sector del Perú.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Lugares</h4>
+      <ul>
+        <li><a href="#">Política de Privacidad</a></li>
+        <li><a href="#">Términos de Servicio</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#">Sostenibilidad</a></li>
+        <li><a href="#">Prensa</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="#">info@tutawayta.org</a></li>
+      </ul>
+    </div>
+  </div>
+
+ <div class="footer-bottom">
+  <div style="text-align: center; width: 100%; padding: 0px 0;">
+    <span>© 2025 Tuta Wayta – Todos los derechos reservados</span>
+  </div>
+</div>
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/modooscuro.js') }}"></script>
+<script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+<script src="{{ url_for('static', filename='js/producto.js') }}"></script>
+<script src="{{ url_for('static', filename='js/producto2.js') }}"></script>
+
+</body>
+</html>
